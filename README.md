@@ -20,4 +20,4 @@ The extracted core and fictional configurations are in `src/`. GitHub Actions ru
 
 ## Scope
 
-The original exports record a refactoring date of 15 October 2026. This verification package was prepared for publication in December 2026 from the subsequent reusable platform. It is not the original Wura Foods production workflow or a historical deployment record. All preview orders and payment responses are synthetic. Both workflows are inactive; live integration and production readiness are not established. See `docs/Verification.md` for details.
+The original exports record a refactoring date of 15 October 2026. It is not the original Wura Foods production workflow or a historical deployment record. All preview orders and payment responses are synthetic. Both workflows are inactive; live integration and production readiness are not established. See `docs/Verification.md` for details.
