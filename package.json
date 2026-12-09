@@ -1,0 +1,11 @@
+{
+  "name": "pop_ai_commerce_platform",
+  "version": "1.0.0-rc1",
+  "private": true,
+  "description": "Reusable commerce workflow and offline verification",
+  "scripts": {
+    "test": "node --test --test-reporter=spec tests/*.test.js",
+    "preview": "node scripts/preview.js"
+  },
+  "engines": { "node": ">=22" }
+}

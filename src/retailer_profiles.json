@@ -1,0 +1,592 @@
+{
+  "demo_grocery": {
+    "platform": {
+      "name": "Pop A.I Commerce Platform",
+      "version": "1.0.0-rc1"
+    },
+    "client": {
+      "id": "demo-grocery",
+      "name": "Demo Grocery",
+      "configVersion": "1.0",
+      "description": "Fictional retailer used only for configuration demonstrations.",
+      "supportEmail": "support@example.invalid",
+      "websiteUrl": "https://grocery.example.invalid",
+      "appUrl": "https://app.grocery.example.invalid",
+      "logoUrl": "",
+      "storeAddress": "Demonstration address, not a real shop",
+      "pickupAddress": "Demonstration collection point"
+    },
+    "deployment": {
+      "id": "demo-grocery-preview",
+      "mode": "preview",
+      "acknowledgeStaticStateLimitations": false,
+      "publicWebhookBaseUrl": "https://YOUR_N8N_HOST.invalid/webhook",
+      "paths": {
+        "websiteCheckout": "popai-demo-grocery-website-checkout",
+        "appCheckout": "popai-demo-grocery-app-checkout",
+        "websiteWelcome": "popai-demo-grocery-website-welcome",
+        "appWelcome": "popai-demo-grocery-app-welcome",
+        "payment": "popai-demo-grocery-payment-status"
+      }
+    },
+    "locale": {
+      "currency": "GBP",
+      "countryCallingCode": "44",
+      "nationalNumberLength": 10
+    },
+    "orders": {
+      "referencePrefix": "DEMO"
+    },
+    "limits": {
+      "maxLines": 50,
+      "maxUnitsPerLine": 100,
+      "maxOrderMinor": 10000000
+    },
+    "delivery": {
+      "adminFee": 0.5,
+      "options": [
+        {
+          "id": "ship_pickup",
+          "label": "Collect in store",
+          "description": "Collection at the configured pickup point",
+          "fee": 0,
+          "pickup": true,
+          "postcodePattern": ""
+        },
+        {
+          "id": "ship_standard",
+          "label": "Standard delivery",
+          "description": "Delivery terms supplied by the retailer",
+          "fee": 4.95,
+          "pickup": false,
+          "postcodePattern": ""
+        }
+      ]
+    },
+    "whatsapp": {
+      "phoneNumberId": "REPLACE_PHONE_NUMBER_ID",
+      "catalogueId": "REPLACE_META_CATALOGUE_ID",
+      "graphApiVersion": "REPLACE_ACTIVE_VERSION",
+      "templates": {
+        "paid": {
+          "enabled": false,
+          "name": "order_confirmed",
+          "language": "en_GB",
+          "fields": [
+            "customer_name",
+            "order_reference",
+            "total",
+            "delivery_address",
+            "delivery_method"
+          ],
+          "shopButtonIndex": null
+        },
+        "welcome": {
+          "enabled": false,
+          "name": "account_welcome",
+          "language": "en_GB",
+          "fields": [
+            "first_name",
+            "user_id"
+          ],
+          "shopButtonIndex": null
+        },
+        "staffPaid": {
+          "enabled": false,
+          "name": "staff_paid_order",
+          "language": "en_GB",
+          "fields": [
+            "order_reference",
+            "customer_name",
+            "total"
+          ],
+          "shopButtonIndex": null
+        }
+      }
+    },
+    "adalo": {
+      "catalogueAppId": "REPLACE_CATALOGUE_APP_ID",
+      "catalogueCollections": {
+        "users": "REPLACE_USERS_COLLECTION",
+        "products": "REPLACE_PRODUCTS_COLLECTION"
+      },
+      "backends": {
+        "web": {
+          "appId": "REPLACE_WEB_BACKEND_APP_ID",
+          "cartCollection": "REPLACE_WEB_CART_COLLECTION"
+        },
+        "app": {
+          "appId": "REPLACE_APP_BACKEND_APP_ID",
+          "cartCollection": "REPLACE_APP_CART_COLLECTION"
+        }
+      },
+      "pageSize": 1000,
+      "maxPages": 20,
+      "cartQuantityMode": "quantity_field",
+      "fields": {
+        "product": {
+          "retailerId": [
+            "Retailer ID"
+          ],
+          "name": [
+            "Name",
+            "Product Name"
+          ],
+          "price": [
+            "Price"
+          ],
+          "active": [
+            "Active"
+          ],
+          "stock": [
+            "Stock"
+          ],
+          "size": [
+            "Size"
+          ]
+        },
+        "user": {
+          "whatsapp": [
+            "WhatsApp"
+          ],
+          "phone": [
+            "Telephone Number"
+          ],
+          "name": [
+            "Full Name",
+            "Name"
+          ],
+          "email": [
+            "Email"
+          ],
+          "address": [
+            "Address"
+          ]
+        },
+        "cart": {
+          "name": "Name",
+          "productId": "Product ID",
+          "quantity": "First Add",
+          "lineTotal": "Total Price",
+          "size": "Size",
+          "user": "User",
+          "paid": "Paid?",
+          "paymentStatus": "Payment Status",
+          "reference": "Order_Reference",
+          "email": "Email",
+          "address": "Delivery_Address",
+          "notes": "Order Notes",
+          "shipping": "Shipping Cost"
+        }
+      }
+    },
+    "catalogue": {
+      "fields": {
+        "id": [
+          "id",
+          "Retailer ID"
+        ],
+        "title": [
+          "title",
+          "Name"
+        ],
+        "category": [
+          "WhatsApp Category",
+          "Category"
+        ],
+        "availability": [
+          "availability",
+          "Availability"
+        ]
+      },
+      "preferredCategories": [
+        "Pantry",
+        "Drinks"
+      ],
+      "categoryAliases": {
+        "beverages": "Drinks"
+      },
+      "inStockValues": [
+        "in stock",
+        "in_stock"
+      ],
+      "rejectDuplicateIds": true
+    },
+    "sheets": {
+      "catalogueSpreadsheetId": "REPLACE_CATALOGUE_SPREADSHEET_ID",
+      "catalogueTab": "Product Master",
+      "ordersSpreadsheetId": "REPLACE_ORDERS_SPREADSHEET_ID",
+      "ordersTab": "Completed Orders",
+      "orderItemsTab": "Completed Order Items"
+    },
+    "payments": {
+      "provider": "sumup",
+      "merchantCode": "REPLACE_SUMUP_MERCHANT_CODE",
+      "redirectUrl": "https://grocery.example.invalid/payment-result"
+    },
+    "notifications": {
+      "staffEmail": "orders@example.invalid",
+      "staffWhatsApp": "",
+      "staffWhatsAppEnabled": false,
+      "staffWhatsAppOptIn": false,
+      "customerEmail": true,
+      "customerWhatsApp": true,
+      "welcomeEmail": true,
+      "welcomeWhatsApp": false
+    },
+    "ai": {
+      "enabled": false,
+      "model": "gpt-4o-mini",
+      "historyMessages": 8,
+      "maxInputChars": 1500,
+      "faqs": [
+        {
+          "question": "How can I shop?",
+          "answer": "Use the website, app, or type SHOP in WhatsApp."
+        },
+        {
+          "question": "Who can help with a payment problem?",
+          "answer": "Contact the support team. Do not share card details or one-time passwords."
+        }
+      ]
+    },
+    "state": {
+      "checkoutMinutes": 60,
+      "paymentMinutes": 1440,
+      "settledMinutes": 43200,
+      "aiMinutes": 60,
+      "inboundMaxAgeMinutes": 1440
+    },
+    "demo": {
+      "products": [
+        {
+          "id": 1,
+          "Retailer ID": "DEMO-101",
+          "Name": "Sample pantry item",
+          "Price": 4.25,
+          "Active": true,
+          "Stock": 100,
+          "Size": "1 pack"
+        },
+        {
+          "id": 2,
+          "Retailer ID": "DEMO-102",
+          "Name": "Sample drink",
+          "Price": 2.5,
+          "Active": true,
+          "Stock": 50,
+          "Size": "1 bottle"
+        }
+      ],
+      "catalogueRows": [
+        {
+          "id": "DEMO-101",
+          "title": "Sample pantry item",
+          "availability": "in stock",
+          "WhatsApp Category": "Pantry"
+        },
+        {
+          "id": "DEMO-102",
+          "title": "Sample drink",
+          "availability": "in stock",
+          "WhatsApp Category": "Drinks"
+        }
+      ]
+    }
+  },
+  "demo_homeware": {
+    "platform": {
+      "name": "Pop A.I Commerce Platform",
+      "version": "1.0.0-rc1"
+    },
+    "client": {
+      "id": "demo-homeware",
+      "name": "Demo Homeware",
+      "configVersion": "1.0",
+      "description": "Second fictional retailer, not a commercial deployment.",
+      "supportEmail": "support@example.invalid",
+      "websiteUrl": "https://homeware.example.invalid",
+      "appUrl": "https://app.homeware.example.invalid",
+      "logoUrl": "",
+      "storeAddress": "Demonstration address, not a real shop",
+      "pickupAddress": "Demonstration collection point"
+    },
+    "deployment": {
+      "id": "demo-homeware-preview",
+      "mode": "preview",
+      "acknowledgeStaticStateLimitations": false,
+      "publicWebhookBaseUrl": "https://YOUR_N8N_HOST.invalid/webhook",
+      "paths": {
+        "websiteCheckout": "popai-demo-homeware-website-checkout",
+        "appCheckout": "popai-demo-homeware-app-checkout",
+        "websiteWelcome": "popai-demo-homeware-website-welcome",
+        "appWelcome": "popai-demo-homeware-app-welcome",
+        "payment": "popai-demo-homeware-payment-status"
+      }
+    },
+    "locale": {
+      "currency": "GBP",
+      "countryCallingCode": "44",
+      "nationalNumberLength": 10
+    },
+    "orders": {
+      "referencePrefix": "HOME"
+    },
+    "limits": {
+      "maxLines": 50,
+      "maxUnitsPerLine": 100,
+      "maxOrderMinor": 10000000
+    },
+    "delivery": {
+      "adminFee": 0,
+      "options": [
+        {
+          "id": "ship_pickup",
+          "label": "Collect in store",
+          "description": "Collection at the configured pickup point",
+          "fee": 0,
+          "pickup": true,
+          "postcodePattern": ""
+        },
+        {
+          "id": "ship_standard",
+          "label": "Standard delivery",
+          "description": "Delivery terms supplied by the retailer",
+          "fee": 7.5,
+          "pickup": false,
+          "postcodePattern": ""
+        }
+      ]
+    },
+    "whatsapp": {
+      "phoneNumberId": "REPLACE_PHONE_NUMBER_ID",
+      "catalogueId": "REPLACE_META_CATALOGUE_ID",
+      "graphApiVersion": "REPLACE_ACTIVE_VERSION",
+      "templates": {
+        "paid": {
+          "enabled": false,
+          "name": "order_confirmed",
+          "language": "en_GB",
+          "fields": [
+            "customer_name",
+            "order_reference",
+            "total",
+            "delivery_address",
+            "delivery_method"
+          ],
+          "shopButtonIndex": null
+        },
+        "welcome": {
+          "enabled": false,
+          "name": "account_welcome",
+          "language": "en_GB",
+          "fields": [
+            "first_name",
+            "user_id"
+          ],
+          "shopButtonIndex": null
+        },
+        "staffPaid": {
+          "enabled": false,
+          "name": "staff_paid_order",
+          "language": "en_GB",
+          "fields": [
+            "order_reference",
+            "customer_name",
+            "total"
+          ],
+          "shopButtonIndex": null
+        }
+      }
+    },
+    "adalo": {
+      "catalogueAppId": "REPLACE_CATALOGUE_APP_ID",
+      "catalogueCollections": {
+        "users": "REPLACE_USERS_COLLECTION",
+        "products": "REPLACE_PRODUCTS_COLLECTION"
+      },
+      "backends": {
+        "web": {
+          "appId": "REPLACE_WEB_BACKEND_APP_ID",
+          "cartCollection": "REPLACE_WEB_CART_COLLECTION"
+        },
+        "app": {
+          "appId": "REPLACE_APP_BACKEND_APP_ID",
+          "cartCollection": "REPLACE_APP_CART_COLLECTION"
+        }
+      },
+      "pageSize": 1000,
+      "maxPages": 20,
+      "cartQuantityMode": "quantity_field",
+      "fields": {
+        "product": {
+          "retailerId": [
+            "Retailer ID"
+          ],
+          "name": [
+            "Name",
+            "Product Name"
+          ],
+          "price": [
+            "Price"
+          ],
+          "active": [
+            "Active"
+          ],
+          "stock": [
+            "Stock"
+          ],
+          "size": [
+            "Size"
+          ]
+        },
+        "user": {
+          "whatsapp": [
+            "WhatsApp"
+          ],
+          "phone": [
+            "Telephone Number"
+          ],
+          "name": [
+            "Full Name",
+            "Name"
+          ],
+          "email": [
+            "Email"
+          ],
+          "address": [
+            "Address"
+          ]
+        },
+        "cart": {
+          "name": "Name",
+          "productId": "Product ID",
+          "quantity": "First Add",
+          "lineTotal": "Total Price",
+          "size": "Size",
+          "user": "User",
+          "paid": "Paid?",
+          "paymentStatus": "Payment Status",
+          "reference": "Order_Reference",
+          "email": "Email",
+          "address": "Delivery_Address",
+          "notes": "Order Notes",
+          "shipping": "Shipping Cost"
+        }
+      }
+    },
+    "catalogue": {
+      "fields": {
+        "id": [
+          "id",
+          "Retailer ID"
+        ],
+        "title": [
+          "title",
+          "Name"
+        ],
+        "category": [
+          "WhatsApp Category",
+          "Category"
+        ],
+        "availability": [
+          "availability",
+          "Availability"
+        ]
+      },
+      "preferredCategories": [
+        "Lighting",
+        "Storage"
+      ],
+      "categoryAliases": {
+        "lamps": "Lighting"
+      },
+      "inStockValues": [
+        "in stock",
+        "in_stock"
+      ],
+      "rejectDuplicateIds": true
+    },
+    "sheets": {
+      "catalogueSpreadsheetId": "REPLACE_CATALOGUE_SPREADSHEET_ID",
+      "catalogueTab": "Product Master",
+      "ordersSpreadsheetId": "REPLACE_ORDERS_SPREADSHEET_ID",
+      "ordersTab": "Completed Orders",
+      "orderItemsTab": "Completed Order Items"
+    },
+    "payments": {
+      "provider": "sumup",
+      "merchantCode": "REPLACE_SUMUP_MERCHANT_CODE",
+      "redirectUrl": "https://homeware.example.invalid/payment-result"
+    },
+    "notifications": {
+      "staffEmail": "orders@example.invalid",
+      "staffWhatsApp": "",
+      "staffWhatsAppEnabled": false,
+      "staffWhatsAppOptIn": false,
+      "customerEmail": true,
+      "customerWhatsApp": true,
+      "welcomeEmail": true,
+      "welcomeWhatsApp": false
+    },
+    "ai": {
+      "enabled": false,
+      "model": "gpt-4o-mini",
+      "historyMessages": 8,
+      "maxInputChars": 1500,
+      "faqs": [
+        {
+          "question": "How can I shop?",
+          "answer": "Use the website, app, or type SHOP in WhatsApp."
+        },
+        {
+          "question": "Who can help with a payment problem?",
+          "answer": "Contact the support team. Do not share card details or one-time passwords."
+        }
+      ]
+    },
+    "state": {
+      "checkoutMinutes": 60,
+      "paymentMinutes": 1440,
+      "settledMinutes": 43200,
+      "aiMinutes": 60,
+      "inboundMaxAgeMinutes": 1440
+    },
+    "demo": {
+      "products": [
+        {
+          "id": 31,
+          "Retailer ID": "HOME-501",
+          "Name": "Sample desk lamp",
+          "Price": 19.95,
+          "Active": true,
+          "Stock": 30,
+          "Size": "Small"
+        },
+        {
+          "id": 32,
+          "Retailer ID": "HOME-502",
+          "Name": "Sample storage box",
+          "Price": 12.0,
+          "Active": true,
+          "Stock": 80,
+          "Size": "Medium"
+        }
+      ],
+      "catalogueRows": [
+        {
+          "id": "HOME-501",
+          "title": "Sample desk lamp",
+          "availability": "in stock",
+          "WhatsApp Category": "Lighting"
+        },
+        {
+          "id": "HOME-502",
+          "title": "Sample storage box",
+          "availability": "in stock",
+          "WhatsApp Category": "Storage"
+        }
+      ]
+    }
+  }
+}
